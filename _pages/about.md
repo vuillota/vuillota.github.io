@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "Antoine Vuillot Radix"
+seo_title: "Antoine Vuillot Radix | Economics PhD Candidate"
 hide_title: true
 author_profile: true
 redirect_from:

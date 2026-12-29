@@ -27,6 +27,38 @@
   }
 }
 
+.cv-pdf {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: 0;
+}
+
+.research-entry {
+  margin-bottom: 0.75em;
+
+  .research-entry__reference {
+    margin: 0;
+  }
+
+  .archive__item-excerpt {
+    font-size: 0.9em;
+  }
+
+  .research-entry__title {
+    color: #1554a0;
+    text-decoration: underline;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+html[data-theme="dark"] .research-entry__title {
+  color: #8abaff;
+}
+
 .archive__subtitle {
   margin: 1.414em 0 0;
   padding-bottom: 0.5em;

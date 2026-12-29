@@ -1,4 +1,5 @@
-<script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
+{% assign minified_script = site.static_files | where: "path", "/assets/js/main.min.js" | first %}
+<script type="module" src="{{ base_path }}/assets/js/{% if minified_script %}main.min.js{% else %}main.js{% endif %}"></script>
 
 {% include analytics.html %}
 

@@ -46,10 +46,20 @@
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
 
-    {% if post.excerpt and site.read_more != 'enabled' %}
-    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
-    {% elsif post.excerpt and site.read_more == 'enabled' %}
-    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}<p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p></div>
+    {% if post.excerpt and post.excerpt != empty %}
+      {% if include.excerpt_label %}
+        <details class="archive__item-abstract">
+          <summary>{{ include.excerpt_label }}</summary>
+      {% endif %}
+      <div class="archive__item-excerpt" itemprop="description">
+        {{ post.excerpt | markdownify }}
+        {% if site.read_more == 'enabled' %}
+          <p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
+        {% endif %}
+      </div>
+      {% if include.excerpt_label %}
+        </details>
+      {% endif %}
     {% endif %}
     
     {% include /components/citations.html

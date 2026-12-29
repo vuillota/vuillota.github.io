@@ -1,7 +1,7 @@
 ---
 layout: archive
-title: "CV"
-permalink: /cv/
+title: "CV_template"
+permalink: /cv_template/
 author_profile: true
 redirect_from:
   - /resume
@@ -17,7 +17,7 @@ Education
 
 Work experience
 ======
-* Spring 2024: Academic Pages Collaborator
+* Spring 2024: Test
   * GitHub University
   * Duties includes: Updates and improvements to template
   * Supervisor: The Users

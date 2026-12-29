@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Publications"
+hide_title: true
 permalink: /publications/
 author_profile: true
 ---
@@ -20,15 +21,15 @@ author_profile: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
+        <h2 id="research-{{ category[0] | slugify }}">{{ category[1].title }}</h2><hr />
         {% assign title_shown = true %}
       {% endunless %}
-      {% include archive-single.html %}
+      {% include research-entry.html %}
     {% endfor %}
   {% endfor %}
 {% else %}
   {% for post in site.publications reversed %}
-    {% include archive-single.html %}
+    {% include research-entry.html %}
   {% endfor %}
 {% endif %}
 

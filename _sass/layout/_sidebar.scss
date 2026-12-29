@@ -166,6 +166,12 @@
   }
 }
 
+div.author__avatar {
+  @include breakpoint($large) {
+    margin-bottom: 1rem;
+  }
+}
+
 .author__content {
   display: table-cell;
   vertical-align: top;

@@ -1,0 +1,19 @@
+{% assign publication_year = post.date | date: "%Y" %}
+{% assign publication_year = post.year | default: publication_year %}
+{% assign publication_path = post.url | relative_url %}
+{% assign publication_link = post.paperurl | default: post.link | default: publication_path %}
+
+<article class="research-entry">
+  <p class="research-entry__reference">
+    <a class="research-entry__title" href="{{ publication_link | escape }}" target="_blank" rel="noopener">{{ post.title | escape }}</a>
+    {%- if post.coauthors and post.coauthors != empty %} (with {{ post.coauthors | escape }}){% endif %}
+    {%- if post.category != "wp" and post.venue and post.venue != empty %} - {{ post.venue | escape }}{% endif %}
+    {%- if post.category != "wp" and publication_year and publication_year != empty %} ({{ publication_year }}){% endif %}
+  </p>
+  {% if include.compact != true and post.excerpt != empty %}
+    <details class="archive__item-abstract">
+      <summary>Abstract</summary>
+      <div class="archive__item-excerpt">{{ post.excerpt | markdownify }}</div>
+    </details>
+  {% endif %}
+</article>

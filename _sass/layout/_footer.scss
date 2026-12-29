@@ -10,7 +10,6 @@
   float: left;
   margin-left: 0;
   margin-right: 0;
-  margin-top: 3em;
   width: 100%;
   clear: both;
 
@@ -31,9 +30,8 @@
     @include clearfix;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 1em;
     max-width: 100%;
-    padding: 0 1em 1em;
+    padding: 0.2em 1em;
 
     @include breakpoint($x-large) {
       max-width: $x-large;
@@ -66,8 +64,15 @@
 }
 
 .page__footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
   font-family: $global-font-family;
   font-size: $type-size-7;
+}
+
+.page__footer-updated {
+  margin-inline-start: auto;
 }
 
 .page__footer-follow {

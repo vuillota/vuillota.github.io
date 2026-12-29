@@ -46,17 +46,12 @@
   }
 
   .research-entry__title {
-    color: #1554a0;
     text-decoration: underline;
   }
 
   summary {
     cursor: pointer;
   }
-}
-
-html[data-theme="dark"] .research-entry__title {
-  color: #8abaff;
 }
 
 .archive__subtitle {
